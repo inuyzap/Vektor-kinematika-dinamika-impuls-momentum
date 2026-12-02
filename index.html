@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan PSAS Fisika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: tenang, jelas, seperti pengawas ujian yang ramah; mudah dibaca di HP.
+IDEA: lembar jawab komputer (LJK) — bulatan jawaban dan kolom nomor jadi bahasa visualnya.
+PICTURE: lembar jawab bulatan untuk navigasi soal, opsi dengan bulatan A–E, nilai besar seperti cap nilai.
+COLOUR and TYPE: kertas putih, tinta hitam, merah LJK sebagai aksen; Atkinson Hyperlegible.
+LAYOUT: satu kolom ≤ 680px, navigasi bawah lengket saat mengerjakan, tombol 44px.
+*/
+:root{
+  --bg:#ffffff;--paper:#fff5f6;--ink:#17181c;--muted:#585d68;--line:#efc7cd;--red:#c8102e;--redsoft:#fde3e7;
+  --ok:#1d7544;--oksoft:#e2f4ea;--bad:#b3261e;--badsoft:#fde7e5;--empty:#7d828c;--card:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(200,16,46,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#131418;--paper:#1c1d23;--ink:#eceef2;--muted:#a6abb6;--line:#3d2c31;--red:#ff5c70;--redsoft:#3a1d24;
+  --ok:#56c98d;--oksoft:#16301f;--bad:#ff7b72;--badsoft:#3a1c1a;--empty:#8d929c;--card:#1a1b20;--shadow:none;color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#131418;--paper:#1c1d23;--ink:#eceef2;--muted:#a6abb6;--line:#3d2c31;--red:#ff5c70;--redsoft:#3a1d24;
+  --ok:#56c98d;--oksoft:#16301f;--bad:#ff7b72;--badsoft:#3a1c1a;--empty:#8d929c;--card:#1a1b20;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:2px solid var(--red);background:var(--bg)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.brand i{width:26px;height:26px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;font-style:normal;color:var(--red);font-size:13px}
+.ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.ic svg{width:20px;height:20px}
+main{padding:20px 0 120px}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.08;margin:6px 0 10px;text-wrap:balance}
+h2{font-size:21px;line-height:1.25;margin:28px 0 10px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin:14px 0}
+.paper{background:var(--paper)}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+input,select{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 45%,transparent);outline-offset:2px;border-color:var(--red)}
+.err{color:var(--bad);font-size:14px;margin-top:6px;min-height:1em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+:root[data-theme=dark] .btn.pri{color:#1a0b0e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{color:#1a0b0e}}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.block{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 160px}
+.link{background:none;border:0;color:var(--red);font-weight:700;padding:8px 0;cursor:pointer;min-height:44px}
+.notice{border-left:4px solid var(--red);background:var(--redsoft);padding:12px 14px;border-radius:10px;font-size:15px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:var(--card)}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.ok b{color:var(--ok)}.stat.bad b{color:var(--bad)}.stat.em b{color:var(--empty)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:700}
+td.n{text-align:right;white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:13px}.stack td.n{text-align:start}}
+.hist li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);list-style:none}
+.hist{padding:0;margin:0}
+.hist .sc{font-weight:700;font-size:20px;white-space:nowrap}
+/* kerja */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:6px 14px;font-weight:700;cursor:pointer;font-size:15px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--ink);white-space:nowrap}
+.timer.warn{border-color:var(--red);color:var(--red);background:var(--redsoft)}
+.prog{height:4px;background:var(--line);border-radius:4px;margin:12px 0 4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);transition:width .25s}
+.meta{font-size:14px;color:var(--muted);margin:14px 0 8px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.tag{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--paper);color:var(--ink)}
+.teks{font-size:18px;line-height:1.65}
+.teks sub,.op sub,.pb sub{font-size:.72em}
+figure.g{margin:14px 0;padding:12px;border:1px dashed var(--line);border-radius:14px;background:var(--paper);color:var(--ink)}
+figure.g svg{display:block;width:100%;height:auto;max-height:240px}
+figure.g svg text{font:13px "Atkinson Hyperlegible",system-ui,sans-serif;fill:currentColor}
+figure.g .ac{stroke:var(--red)}figure.g .acf{fill:var(--red)}figure.g svg text.acf{fill:var(--red)}
+figure.g figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.opsi{display:grid;gap:10px;margin:16px 0}
+.op{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-size:17px;line-height:1.5}
+.bub{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font-weight:700;font-size:15px;margin-top:-2px}
+.op.on{border-color:var(--red);background:var(--redsoft)}
+.op.on .bub{background:var(--red);color:var(--bg)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nav .in{max-width:680px;margin:0 auto;display:flex;gap:10px}
+.nav .btn{flex:1}
+/* sheet */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(10,10,14,.5);display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sheet{background:var(--bg);width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:20px}}
+.sheet h3{margin:0 0 6px;font-size:20px}
+.ljk{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin:14px 0}
+.ljk button{height:48px;border-radius:50%;border:2px solid var(--red);background:transparent;color:var(--red);font-weight:700;cursor:pointer;font-size:15px;aspect-ratio:1;justify-self:center;width:48px}
+.ljk button.isi{background:var(--red);color:var(--bg)}
+.ljk button.cur{outline:3px solid var(--ink);outline-offset:2px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--red);vertical-align:-2px;margin-right:6px}
+.legend i.f{background:var(--red)}
+/* hasil */
+.nilai{display:flex;align-items:center;gap:18px;margin:8px 0 4px}
+.cap{flex:none;width:132px;height:132px;border-radius:50%;border:4px double var(--red);color:var(--red);display:grid;place-items:center;text-align:center;transform:rotate(-6deg)}
+.cap b{font-size:52px;line-height:1;display:block}
+.cap span{font-size:12px;font-weight:700;letter-spacing:.02em}
+.mbar{margin:12px 0}
+.mbar .h{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.mbar .h b{white-space:nowrap}
+.mbar .t{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
+.mbar .t i{display:block;height:100%;background:var(--red)}
+/* tinjau */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:4}
+.chip{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rv .op{cursor:default}
+.op.key{border-color:var(--ok);background:var(--oksoft)}
+.op.key .bub{border-color:var(--ok);color:var(--bg);background:var(--ok)}
+.op.wrong{border-color:var(--bad);background:var(--badsoft)}
+.op.wrong .bub{border-color:var(--bad);color:var(--bg);background:var(--bad)}
+.op .lbl{display:block;font-size:13px;font-weight:700;margin-top:2px}
+.op.key .lbl{color:var(--ok)}.op.wrong .lbl{color:var(--bad)}
+.st{font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;color:var(--bg)}
+.st.benar{background:var(--ok)}.st.salah{background:var(--bad)}.st.kosong{background:var(--empty)}
+.pb{background:var(--paper);border-radius:12px;padding:12px 14px;margin-top:6px}
+.pb h4{margin:0 0 6px;font-size:15px}
+.pb ol{margin:0;padding-left:22px}
+.pb li{margin:4px 0}
+.cat{margin-top:10px;border-left:4px solid var(--red);padding:8px 12px;font-size:15px;background:var(--redsoft);border-radius:8px}
+footer{border-top:1px solid var(--line);padding:18px 0 24px;font-size:14px;color:var(--muted)}
+body.kerja footer{padding-bottom:96px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;max-width:min(92vw,520px);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><i>A</i>Latihan Asesmen Akhir Semester</div>
+  <button class="ic" id="tema" aria-label="Ganti mode terang atau gelap" title="Mode terang/gelap"></button>
+</div></header>
+<main><div class="wrap" id="app" aria-live="polite"></div></main>
+<footer><div class="wrap">
+  <p><b>© 2026 Kak Nur Khalimah.</b> Hak cipta dilindungi.</p>
+  <p class="small" id="sumber"></p>
+</div></footer>
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<!-- =====================================================================
+  DATA SOAL — terpisah dari tampilan.
+  Untuk menambah kelas/semester baru: salin satu objek di dalam "paket",
+  ganti id, kelas, semester, materi, dan soal. Kode aplikasi tidak perlu diubah.
+  Struktur tiap soal:
+    no, materi (id materi), kisi (nomor kisi-kisi), kesulitan (Mudah/Sedang/Sulit),
+    teks (HTML), gambar (SVG, opsional), opsi (5 teks, urutan A–E), kunci (A–E),
+    pembahasan (daftar langkah), catatan (opsional)
+====================================================================== -->
+<script id="bank-soal">
+window.BANK_SOAL = (function(){
+var AH = function(x,y,dx,dy){ /* kepala panah kecil */
+  var L=9,W=4.5,bx=x-dx*L,by=y-dy*L;
+  return "<polygon class='acf' points='"+x+","+y+" "+(bx-dy*W)+","+(by+dx*W)+" "+(bx+dy*W)+","+(by-dx*W)+"'/>";
+};
+var G = {
+  perpindahan: "<svg viewBox='0 0 270 150' role='img' aria-label='Lintasan Rido: 4 km ke barat, 8 km ke selatan, 10 km ke timur'>"+
+    "<line x1='30' y1='52' x2='30' y2='22' stroke='currentColor' stroke-width='1.5'/><polygon points='30,14 25,24 35,24' fill='currentColor'/><text x='30' y='64' text-anchor='middle'>U</text>"+
+    "<polyline points='150,22 102,22 102,116 222,116' fill='none' stroke='currentColor' stroke-width='2.5'/>"+
+    "<circle cx='150' cy='22' r='4' fill='currentColor'/><circle cx='222' cy='116' r='4' class='acf'/>"+
+    "<line x1='150' y1='22' x2='222' y2='116' class='ac' stroke-width='2' stroke-dasharray='5 4'/>"+
+    "<text x='158' y='26'>Awal</text><text x='126' y='14' text-anchor='middle'>4 km</text><text x='94' y='72' text-anchor='end'>8 km</text>"+
+    "<text x='162' y='136' text-anchor='middle'>10 km</text><text x='228' y='112'>Akhir</text><text x='196' y='62' class='acf'>?</text></svg>",
+  vt: "<svg viewBox='0 0 280 170' role='img' aria-label='Grafik v terhadap t'>"+
+    "<line x1='40' y1='140' x2='265' y2='140' stroke='currentColor' stroke-width='1.5'/><line x1='40' y1='140' x2='40' y2='18' stroke='currentColor' stroke-width='1.5'/>"+
+    "<line x1='40' y1='40' x2='80' y2='40' stroke='currentColor' stroke-dasharray='3 3' opacity='.6'/>"+
+    "<line x1='80' y1='40' x2='80' y2='140' stroke='currentColor' stroke-dasharray='3 3' opacity='.6'/><line x1='200' y1='40' x2='200' y2='140' stroke='currentColor' stroke-dasharray='3 3' opacity='.6'/>"+
+    "<polyline points='40,140 80,40 200,40 240,140' fill='none' class='ac' stroke-width='3' stroke-linejoin='round'/>"+
+    "<text x='34' y='157' text-anchor='middle'>0</text><text x='80' y='157' text-anchor='middle'>2</text><text x='200' y='157' text-anchor='middle'>8</text><text x='240' y='157' text-anchor='middle'>10</text>"+
+    "<text x='34' y='44' text-anchor='end'>10</text><text x='46' y='16'>v (m/s)</text><text x='272' y='132' text-anchor='end'>t (s)</text></svg>",
+  roda: "<svg viewBox='0 0 280 150' role='img' aria-label='Roda P dihubungkan pita dengan roda R, roda Q sepusat dengan R'>"+
+    "<line x1='50' y1='59' x2='190' y2='15' stroke='currentColor' stroke-width='1.5'/><line x1='50' y1='91' x2='190' y2='135' stroke='currentColor' stroke-width='1.5'/>"+
+    "<circle cx='50' cy='75' r='16' fill='none' stroke='currentColor' stroke-width='2'/><circle cx='190' cy='75' r='60' fill='none' stroke='currentColor' stroke-width='2'/>"+
+    "<circle cx='190' cy='75' r='30' fill='none' class='ac' stroke-width='2.5'/><circle cx='190' cy='75' r='3' fill='currentColor'/>"+
+    "<text x='50' y='80' text-anchor='middle'>P</text><text x='190' y='96' text-anchor='middle' class='acf'>Q</text><text x='190' y='35' text-anchor='middle'>R</text><text x='120' y='68' text-anchor='middle'>pita</text></svg>",
+  balok2: "<svg viewBox='0 0 300 150' role='img' aria-label='Balok B dan A dihubungkan tali, gaya F 90 N bersudut 53 derajat menarik balok A'>"+
+    "<text x='14' y='22'>lantai kasar, μ = 0,5</text>"+
+    "<line x1='10' y1='120' x2='290' y2='120' stroke='currentColor' stroke-width='2'/>"+
+    "<rect x='20' y='80' width='44' height='40' fill='none' stroke='currentColor' stroke-width='2'/><text x='42' y='105' text-anchor='middle'>B</text>"+
+    "<rect x='120' y='70' width='64' height='50' fill='none' stroke='currentColor' stroke-width='2'/><text x='152' y='100' text-anchor='middle'>A</text>"+
+    "<line x1='64' y1='100' x2='120' y2='100' stroke='currentColor' stroke-width='2'/>"+
+    "<line x1='184' y1='85' x2='242' y2='85' stroke='currentColor' stroke-dasharray='3 3' opacity='.6'/>"+
+    "<line x1='184' y1='85' x2='226' y2='29' class='ac' stroke-width='2.5'/>"+AH(226,29,0.6,-0.8)+
+    "<text x='212' y='78'>53°</text><text x='234' y='36' class='acf'>F = 90 N</text>"+
+    "<text x='42' y='138' text-anchor='middle'>4 kg</text><text x='152' y='138' text-anchor='middle'>8 kg</text></svg>",
+  katrol: "<svg viewBox='0 0 220 176' role='img' aria-label='Katrol ditarik gaya F ke atas, balok A dan B tergantung di kedua sisi di atas lantai'>"+
+    "<line x1='110' y1='25' x2='110' y2='8' class='ac' stroke-width='2.5'/>"+AH(110,2,0,-1)+"<text x='120' y='16' class='acf'>F = 60 N</text>"+
+    "<circle cx='110' cy='55' r='30' fill='none' stroke='currentColor' stroke-width='2'/><circle cx='110' cy='55' r='3' fill='currentColor'/>"+
+    "<line x1='80' y1='55' x2='80' y2='110' stroke='currentColor' stroke-width='2'/><line x1='140' y1='55' x2='140' y2='122' stroke='currentColor' stroke-width='2'/>"+
+    "<rect x='58' y='110' width='44' height='44' fill='none' stroke='currentColor' stroke-width='2'/><text x='80' y='137' text-anchor='middle'>A</text>"+
+    "<rect x='122' y='122' width='36' height='32' fill='none' stroke='currentColor' stroke-width='2'/><text x='140' y='143' text-anchor='middle'>B</text>"+
+    "<line x1='20' y1='154' x2='200' y2='154' stroke='currentColor' stroke-width='2'/>"+
+    "<text x='80' y='170' text-anchor='middle'>5 kg</text><text x='140' y='170' text-anchor='middle'>3 kg</text></svg>",
+  meja: "<svg viewBox='0 0 290 180' role='img' aria-label='Balok A di atas meja dihubungkan tali melalui katrol ke balok B yang tergantung'>"+
+    "<line x1='10' y1='80' x2='232' y2='80' stroke='currentColor' stroke-width='2'/><line x1='222' y1='80' x2='222' y2='174' stroke='currentColor' stroke-width='2'/>"+
+    "<rect x='60' y='40' width='70' height='40' fill='none' stroke='currentColor' stroke-width='2'/><text x='95' y='65' text-anchor='middle'>A (15 kg)</text>"+
+    "<line x1='222' y1='80' x2='232' y2='68' stroke='currentColor' stroke-width='1.5'/>"+
+    "<circle cx='232' cy='68' r='12' fill='none' stroke='currentColor' stroke-width='2'/>"+
+    "<line x1='130' y1='56' x2='232' y2='56' stroke='currentColor' stroke-width='2'/><line x1='244' y1='68' x2='244' y2='120' stroke='currentColor' stroke-width='2'/>"+
+    "<rect x='226' y='120' width='36' height='36' fill='none' stroke='currentColor' stroke-width='2'/><text x='244' y='143' text-anchor='middle'>B</text>"+
+    "<text x='244' y='174' text-anchor='middle'>10 kg</text><text x='60' y='100'>μ<tspan font-size='10' dy='3'>k</tspan><tspan dy='-3'> = 0,2</tspan></text></svg>",
+  miring: "<svg viewBox='0 0 300 170' role='img' aria-label='Balok m1 di bidang miring licin 30 derajat, tali melalui katrol di puncak ke beban m2 yang tergantung'>"+
+    "<polygon points='20,150 240,150 240,23' fill='none' stroke='currentColor' stroke-width='2'/>"+
+    "<line x1='240' y1='23' x2='252' y2='14' stroke='currentColor' stroke-width='1.5'/><circle cx='252' cy='14' r='10' fill='none' stroke='currentColor' stroke-width='2'/>"+
+    "<g transform='translate(130,86.5) rotate(-30)'><rect x='-20' y='-26' width='40' height='26' fill='none' class='ac' stroke-width='2'/></g>"+
+    "<line x1='141' y1='65' x2='247' y2='4' stroke='currentColor' stroke-width='2'/><line x1='262' y1='14' x2='262' y2='100' stroke='currentColor' stroke-width='2'/>"+
+    "<rect x='248' y='100' width='28' height='30' fill='none' class='ac' stroke-width='2'/>"+
+    "<text x='60' y='144'>30°</text><text x='60' y='58'>m₁ = 2 kg</text><text x='262' y='150' text-anchor='middle'>m₂ = 4 kg</text><text x='150' y='140'>licin</text></svg>"
+};
+
+return { paket: [
+{
+  id: "fisika-xi-ganjil-2026",
+  kelas: "XI",
+  semester: "Ganjil",
+  mapel: "Fisika",
+  tahunPelajaran: "2026/2027",
+  judul: "Latihan PSAS Fisika Kelas XI — Bab 1 s.d. Bab 5",
+  bentuk: "Pilihan ganda (A–E)",
+  durasiMenit: 90,
+  petunjuk: "Pilihlah satu jawaban yang paling tepat (A, B, C, D, atau E) pada setiap butir soal berikut. Gunakan percepatan gravitasi bumi g = 10 m/s² kecuali dinyatakan lain pada soal.",
+  sumber: "Bank Soal PSAS Fisika Kelas XI, SMA Negeri 1 Sindang (kisi-kisi: Munawir Amin, S.Pd.Si).",
+  catatanPaket: "Pembahasan disusun untuk aplikasi ini karena sumber hanya memuat kunci. Tingkat kesulitan adalah estimasi.",
+  materi: [
+    { id:"bab1", bab:1, nama:"Vektor", kisi:"No. 1–8", fokus:"Vektor nol, komponen sumbu X–Y, resultan, perkalian silang/titik, perpindahan" },
+    { id:"bab2", bab:2, nama:"Kinematika Gerak", kisi:"No. 9–16", fokus:"GLB, GLBB (perlambatan & grafik v–t), gerak vertikal, parabola, hubungan roda" },
+    { id:"bab3", bab:3, nama:"Dinamika Gerak", kisi:"No. 17–24", fokus:"Kelembaman, gaya kontak, tegangan tali, katrol, bidang miring kasar, orbit satelit" },
+    { id:"bab4", bab:4, nama:"Usaha dan Energi", kisi:"No. 25–32", fokus:"Usaha gaya bersudut, gaya berat, kekekalan energi mekanik, Ep : Ek, pengereman" },
+    { id:"bab5", bab:5, nama:"Momentum dan Impuls", kisi:"No. 33–40", fokus:"Perubahan momentum, impuls pantulan & jatuh bebas, kekekalan momentum tumbukan" }
+  ],
+  soal: [
+  { no:1, materi:"bab1", kisi:1, kesulitan:"Mudah",
+    teks:"Pengertian dari vektor nol adalah ....",
+    opsi:["vektor yang panjangnya nol, arahnya tertentu","vektor yang panjangnya nol, dengan arah tegak lurus","vektor yang panjangnya nol, arahnya tidak tentu","vektor yang panjangnya nol, arahnya searah","vektor yang arahnya tidak tentu"],
+    kunci:"C",
+    pembahasan:["Vektor nol adalah vektor yang besarnya (panjangnya) nol.","Karena panjangnya nol, titik pangkal dan titik ujungnya berimpit sehingga arahnya tidak dapat ditentukan.","Jadi, vektor nol adalah vektor yang panjangnya nol dan arahnya tidak tentu."] },
+  { no:2, materi:"bab1", kisi:2, kesulitan:"Mudah",
+    teks:"Terdapat dua vektor yang masing-masing besarnya 8 satuan dan 6 satuan. Nilai resultan vektornya yang tidak mungkin adalah ....",
+    opsi:["2 satuan","7 satuan","10 satuan","14 satuan","15 satuan"], kunci:"E",
+    pembahasan:["Resultan dua vektor selalu berada pada rentang |A − B| ≤ R ≤ A + B.","|8 − 6| ≤ R ≤ 8 + 6 → 2 ≤ R ≤ 14 satuan.","Nilai 15 satuan berada di luar rentang, sehingga tidak mungkin menjadi resultan."] },
+  { no:3, materi:"bab1", kisi:2, kesulitan:"Mudah",
+    teks:"Dua buah vektor masing-masing besarnya 8 satuan dan 4 satuan. Nilai resultan yang tidak mungkin dari kedua vektor tersebut adalah ....",
+    opsi:["4 satuan","5 satuan","10 satuan","12 satuan","13 satuan"], kunci:"E",
+    pembahasan:["Rentang resultan: |A − B| ≤ R ≤ A + B.","|8 − 4| ≤ R ≤ 8 + 4 → 4 ≤ R ≤ 12 satuan.","Nilai 13 satuan berada di luar rentang, sehingga tidak mungkin."] },
+  { no:4, materi:"bab1", kisi:3, kesulitan:"Mudah",
+    teks:"Sebuah vektor percepatan a = 20 m/s² membentuk sudut 53° terhadap sumbu X positif. Besar komponen vektor terhadap sumbu X dan sumbu Y secara berurutan adalah ....",
+    opsi:["12 m/s² dan 16 m/s²","16 m/s² dan 12 m/s²","10√3 m/s² dan 10 m/s²","10 m/s² dan 10√3 m/s²","10 m/s² dan 10 m/s²"], kunci:"A",
+    pembahasan:["Gunakan cos 53° = 0,6 dan sin 53° = 0,8.","a<sub>x</sub> = a cos 53° = 20 × 0,6 = 12 m/s².","a<sub>y</sub> = a sin 53° = 20 × 0,8 = 16 m/s².","Jadi, komponennya 12 m/s² dan 16 m/s²."] },
+  { no:5, materi:"bab1", kisi:3, kesulitan:"Sulit",
+    teks:"Pada koordinat Kartesius X–Y, vektor gaya F<sub>1</sub> = 40 N membentuk sudut 60° terhadap sumbu X positif (kuadran I) dan F<sub>2</sub> = 20 N membentuk sudut 30° terhadap sumbu Y positif (kuadran II). Komponen resultan vektor berdasarkan sumbu X dan Y secara berurutan adalah ....",
+    opsi:["30√3 N dan 30 N","30√3 N dan 10 N","30 N dan 30√3 N","10 N dan 30√3 N","10 N dan 10√3 N"], kunci:"D",
+    pembahasan:["F<sub>1x</sub> = 40 cos 60° = 20 N; F<sub>1y</sub> = 40 sin 60° = 20√3 N.","F<sub>2</sub> membentuk 30° terhadap sumbu Y positif ke arah kuadran II, sehingga komponen X-nya negatif: F<sub>2x</sub> = −20 sin 30° = −10 N; F<sub>2y</sub> = 20 cos 30° = 10√3 N.","ΣF<sub>x</sub> = 20 − 10 = 10 N.","ΣF<sub>y</sub> = 20√3 + 10√3 = 30√3 N.","Jadi, komponen resultannya 10 N dan 30√3 N."] },
+  { no:6, materi:"bab1", kisi:4, kesulitan:"Sedang",
+    teks:"Terdapat vektor gaya F<sub>1</sub> = 20 N dan F<sub>2</sub> = 21 N. Jika |F<sub>1</sub> + F<sub>2</sub>| = 29 N, besar sudut apit antara F<sub>1</sub> dan F<sub>2</sub> adalah ....",
+    opsi:["30°","37°","45°","60°","90°"], kunci:"E",
+    pembahasan:["Rumus resultan: R² = F<sub>1</sub>² + F<sub>2</sub>² + 2F<sub>1</sub>F<sub>2</sub> cos θ.","29² = 20² + 21² + 2(20)(21) cos θ → 841 = 400 + 441 + 840 cos θ.","841 = 841 + 840 cos θ → cos θ = 0.","θ = 90°."] },
+  { no:7, materi:"bab1", kisi:4, kesulitan:"Sedang",
+    teks:"Terdapat dua vektor gaya yang sama besar, yaitu 8 N. Kedua vektor terletak pada satu titik tangkap dan saling mengapit sudut 120°. Besar dan arah resultan gaya terhadap salah satu vektor gayanya adalah ....",
+    opsi:["8 N dan 30°","8√3 N dan 30°","8√2 N dan 45°","8 N dan 60°","8√3 N dan 60°"], kunci:"D",
+    pembahasan:["R² = 8² + 8² + 2(8)(8) cos 120° = 64 + 64 + 128 × (−½) = 64.","R = 8 N.","Karena kedua vektor sama besar, resultan tepat membagi dua sudut apitnya: 120° ÷ 2 = 60°.","Jadi, resultannya 8 N dengan arah 60° terhadap salah satu vektor."] },
+  { no:8, materi:"bab1", kisi:5, kesulitan:"Sulit",
+    teks:"Tiga buah vektor gaya bekerja pada satu titik tangkap: F<sub>1</sub> = 10 N membentuk sudut 37° terhadap sumbu Y positif (kuadran I), F<sub>2</sub> = 5 N berarah ke sumbu X negatif, dan F<sub>3</sub> = 10 N membentuk sudut 37° terhadap sumbu Y negatif (kuadran IV). Besar resultan ketiga gaya tersebut adalah ....",
+    opsi:["16 N","11 N","8 N","7 N","5 N"], kunci:"D",
+    pembahasan:["Sudut diukur dari sumbu Y, sehingga komponen X memakai sin dan komponen Y memakai cos (sin 37° = 0,6; cos 37° = 0,8).","F<sub>1</sub>: x = 10 × 0,6 = 6 N; y = 10 × 0,8 = 8 N.","F<sub>2</sub>: x = −5 N; y = 0.","F<sub>3</sub> (kuadran IV): x = +6 N; y = −8 N.","ΣF<sub>x</sub> = 6 − 5 + 6 = 7 N; ΣF<sub>y</sub> = 8 − 8 = 0.","R = 7 N."] },
+  { no:9, materi:"bab1", kisi:5, kesulitan:"Sulit",
+    teks:"Tiga buah vektor gaya terletak pada satu titik tangkap: F<sub>1</sub> = 8 N membentuk sudut 30° terhadap sumbu X positif (kuadran I), F<sub>2</sub> = 12√3 N berarah ke sumbu X negatif, dan F<sub>3</sub> = 4 N berarah ke sumbu Y negatif. Besar resultan ketiga gaya tersebut adalah ....",
+    opsi:["16√3 N","10√3 N","8√3 N","6√3 N","4√3 N"], kunci:"C",
+    pembahasan:["F<sub>1x</sub> = 8 cos 30° = 4√3 N; F<sub>1y</sub> = 8 sin 30° = 4 N.","ΣF<sub>x</sub> = 4√3 − 12√3 = −8√3 N.","ΣF<sub>y</sub> = 4 − 4 = 0.","R = √((−8√3)² + 0²) = 8√3 N."] },
+  { no:10, materi:"bab1", kisi:6, kesulitan:"Sedang",
+    teks:"Terdapat dua vektor satuan a = 4i + 3j − 2k dan b = −2i − j + 3k. Hasil perkalian silang (a × b) kedua vektor tersebut adalah ....",
+    opsi:["−8i − 6j − 6k","2i − 4j − 4k","2i + 2j + k","7i − 8j + 2k","9i − 12j + 6k"], kunci:"D",
+    pembahasan:["a × b = (a<sub>y</sub>b<sub>z</sub> − a<sub>z</sub>b<sub>y</sub>)i − (a<sub>x</sub>b<sub>z</sub> − a<sub>z</sub>b<sub>x</sub>)j + (a<sub>x</sub>b<sub>y</sub> − a<sub>y</sub>b<sub>x</sub>)k.","Komponen i: (3)(3) − (−2)(−1) = 9 − 2 = 7.","Komponen j: −[(4)(3) − (−2)(−2)] = −(12 − 4) = −8.","Komponen k: (4)(−1) − (3)(−2) = −4 + 6 = 2.","a × b = 7i − 8j + 2k."],
+    catatan:"Soal menyebut a dan b sebagai “vektor satuan”, padahal besarnya bukan 1. Istilah ini tidak memengaruhi hitungan dan kunci." },
+  { no:11, materi:"bab1", kisi:7, kesulitan:"Sedang",
+    teks:"Diketahui dua buah vektor satuan a = 4i + 2j − 2k dan b = 2i − j + 4k. Besar resultan vektor satuan c jika c = a + 2b adalah ....",
+    opsi:["5 satuan","10 satuan","13 satuan","20 satuan","25 satuan"], kunci:"B",
+    pembahasan:["2b = 4i − 2j + 8k.","c = a + 2b = (4 + 4)i + (2 − 2)j + (−2 + 8)k = 8i + 0j + 6k.","|c| = √(8² + 0² + 6²) = √100 = 10 satuan."],
+    catatan:"Soal menyebut “vektor satuan”, padahal besarnya bukan 1. Istilah ini tidak memengaruhi hitungan dan kunci." },
+  { no:12, materi:"bab1", kisi:8, kesulitan:"Sedang", gambar:G.perpindahan,
+    teks:"Rido berlari lurus sejauh 4 km ke arah barat, kemudian belok ke selatan sejauh 8 km, dan belok ke timur sejauh 10 km. Perpindahan dan arah yang dilakukan oleh Rido dari posisi awal adalah ....",
+    opsi:["22 km arah barat daya","12 km arah selatan","12 km arah tenggara","10 km arah tenggara","10 km arah timur"], kunci:"D",
+    pembahasan:["Arah timur–barat: −4 + 10 = 6 km ke timur.","Arah utara–selatan: 8 km ke selatan.","Perpindahan = √(6² + 8²) = √100 = 10 km.","Posisi akhir berada di timur dan selatan posisi awal, jadi arahnya tenggara."] },
+  { no:13, materi:"bab2", kisi:9, kesulitan:"Sedang",
+    teks:"Mobil yang dikendarai oleh Boy dan Luki bergerak saling menjauh dengan kecepatan konstan masing-masing sebesar 72 km/jam dan 90 km/jam. Pada saat tertentu, kedua mobil terpisah sejauh 1.350 m, maka jarak tempuh mobil Boy saat itu adalah ....",
+    opsi:["480 m","540 m","600 m","720 m","820 m"], kunci:"C",
+    pembahasan:["Ubah satuan: 72 km/jam = 20 m/s; 90 km/jam = 25 m/s.","Saling menjauh: s<sub>Boy</sub> + s<sub>Luki</sub> = 1.350 → 20t + 25t = 1.350.","45t = 1.350 → t = 30 s.","s<sub>Boy</sub> = 20 × 30 = 600 m."] },
+  { no:14, materi:"bab2", kisi:10, kesulitan:"Sedang",
+    teks:"Faisal sedang mengendarai mobil dengan kecepatan tetap 90 km/jam. Tiba-tiba, Faisal melihat seekor kucing menyeberangi jalan secara mendadak, dan diperlukan waktu 0,2 sekon bagi Faisal untuk mengerem. Akibatnya, mobil melambat dengan perlambatan tetap 2,5 m/s² hingga berhenti. Jarak total yang ditempuh mobil sejak Faisal melihat kucing menyeberang hingga mobil berhenti adalah ....",
+    opsi:["162 m","150 m","142 m","130 m","125 m"], kunci:"D",
+    pembahasan:["90 km/jam = 25 m/s.","Selama waktu reaksi (GLB): s<sub>1</sub> = 25 × 0,2 = 5 m.","Saat mengerem (GLBB): s<sub>2</sub> = v<sub>0</sub>² / (2a) = 625 / (2 × 2,5) = 125 m.","Jarak total = 5 + 125 = 130 m."] },
+  { no:15, materi:"bab2", kisi:10, kesulitan:"Sedang",
+    teks:"Kelajuan sebuah mobil yang dikendarai oleh Hasan mengalami perlambatan konstan dari 108 km/jam menjadi 54 km/jam setelah menempuh jarak sejauh 45 m. Mobil tersebut akan berhenti setelah menempuh jarak sejauh ....",
+    opsi:["15 m","20 m","25 m","30 m","60 m"], kunci:"A",
+    pembahasan:["108 km/jam = 30 m/s; 54 km/jam = 15 m/s.","Perlambatan: v² = v<sub>0</sub>² − 2as → 15² = 30² − 2a(45) → 225 = 900 − 90a → a = 7,5 m/s².","Dari 15 m/s sampai berhenti: 0 = 15² − 2(7,5)s → s = 225 / 15 = 15 m.","Jadi, mobil berhenti setelah menempuh 15 m lagi."],
+    catatan:"Kunci 15 m adalah jarak tambahan setelah 45 m. Jarak total dari 108 km/jam sampai berhenti adalah 45 + 15 = 60 m (opsi lain)." },
+  { no:16, materi:"bab2", kisi:11, kesulitan:"Mudah", gambar:G.vt,
+    teks:"Sebuah mobil bergerak lurus sesuai grafik hubungan kecepatan (v) terhadap waktu (t) dengan data: pada t = 0 s kecepatan 0 m/s, bertambah secara linier menjadi 10 m/s pada t = 2 s, tetap 10 m/s hingga t = 8 s, lalu menurun secara linier hingga berhenti pada t = 10 s. Pada interval waktu antara 8 s hingga 10 s, mobil mengalami ....",
+    opsi:["percepatan 5 m/s²","perlambatan 5 m/s²","percepatan 10 m/s²","perlambatan 10 m/s²","kecepatan tetap 10 m/s²"], kunci:"B",
+    pembahasan:["Percepatan = kemiringan grafik v–t: a = Δv / Δt.","a = (0 − 10) / (10 − 8) = −5 m/s².","Tanda negatif berarti mobil mengalami perlambatan 5 m/s²."] },
+  { no:17, materi:"bab2", kisi:12, kesulitan:"Sedang",
+    teks:"Andi dan Toni pada saat bersamaan dari atas permukaan tanah melempar bola vertikal ke atas dengan kelajuan masing-masing 10 m/s dan 30 m/s. Jarak kedua bola saat bola yang dilempar oleh Andi mencapai titik tertinggi adalah ....",
+    opsi:["25 m","20 m","15 m","10 m","5 m"], kunci:"B",
+    pembahasan:["Bola Andi mencapai titik tertinggi saat t = v<sub>0</sub>/g = 10/10 = 1 s.","h<sub>Andi</sub> = 10(1) − ½(10)(1)² = 5 m.","h<sub>Toni</sub> = 30(1) − ½(10)(1)² = 25 m.","Jarak kedua bola = 25 − 5 = 20 m."] },
+  { no:18, materi:"bab2", kisi:12, kesulitan:"Sedang",
+    teks:"Dua bola dilempar vertikal ke atas secara bersamaan. Bola 1 dilempar dengan kelajuan awal 20 m/s, sedangkan bola 2 dilempar dengan kelajuan awal 25 m/s. Besar jarak antara kedua bola ketika bola 1 mencapai titik tertinggi adalah ....",
+    opsi:["10 m","15 m","20 m","22,5 m","25 m"], kunci:"A",
+    pembahasan:["Bola 1 di titik tertinggi saat t = 20/10 = 2 s.","h<sub>1</sub> = 20(2) − ½(10)(2)² = 40 − 20 = 20 m.","h<sub>2</sub> = 25(2) − ½(10)(2)² = 50 − 20 = 30 m.","Jarak = 30 − 20 = 10 m."] },
+  { no:19, materi:"bab2", kisi:13, kesulitan:"Sedang",
+    teks:"Heri menjatuhkan bola dari ketinggian 60 m. Pada saat yang bersamaan, Doni melempar bola lain vertikal ke atas dari atas permukaan tanah dengan kecepatan awal 15 m/s. Waktu yang dibutuhkan hingga kedua bola tersebut bertumbukan adalah ....",
+    opsi:["2 s","3 s","4 s","5 s","6 s"], kunci:"C",
+    pembahasan:["Posisi bola Heri: y<sub>1</sub> = 60 − ½gt². Posisi bola Doni: y<sub>2</sub> = 15t − ½gt².","Bertemu saat y<sub>1</sub> = y<sub>2</sub> → 60 − ½gt² = 15t − ½gt².","Suku ½gt² saling menghilangkan: 60 = 15t → t = 4 s."],
+    catatan:"Kunci 4 s sesuai rumus di atas. Namun secara fisis, bola Heri sudah menyentuh tanah pada t = √(2 × 60/10) ≈ 3,46 s dan bola Doni kembali ke tanah pada t = 3 s, jadi pada t = 4 s keduanya tidak lagi di udara." },
+  { no:20, materi:"bab2", kisi:14, kesulitan:"Sedang",
+    teks:"Sebutir peluru dilontarkan dengan kecepatan awal 50 m/s dengan sudut elevasi 37° menuju sasaran pada dinding yang berjarak mendatar 80 m. Peluru mengenai sasaran yang terletak pada dinding setelah mencapai ketinggian .... (sin 37° = 0,6 dan cos 37° = 0,8)",
+    opsi:["20 m","30 m","40 m","50 m","60 m"], kunci:"C",
+    pembahasan:["v<sub>0x</sub> = 50 × 0,8 = 40 m/s; v<sub>0y</sub> = 50 × 0,6 = 30 m/s.","Waktu sampai dinding: t = x / v<sub>0x</sub> = 80 / 40 = 2 s.","y = v<sub>0y</sub>t − ½gt² = 30(2) − ½(10)(2)² = 60 − 20 = 40 m."] },
+  { no:21, materi:"bab2", kisi:14, kesulitan:"Sedang",
+    teks:"Sebuah peluru bermassa 10 g dilontarkan dari suatu tempat yang tingginya 30 m di atas tanah dengan kecepatan awal 20 m/s dan sudut elevasi 60° terhadap horizontal. Jika g = 10 m/s², maka tinggi maksimum yang dapat dicapai peluru dihitung dari permukaan tanah adalah ....",
+    opsi:["15 m","22,5 m","30 m","45 m","60 m"], kunci:"D",
+    pembahasan:["Tinggi maksimum dari titik lontar: h = (v<sub>0</sub> sin 60°)² / (2g).","v<sub>0</sub> sin 60° = 20 × ½√3 = 10√3 m/s → h = 300 / 20 = 15 m.","Dihitung dari tanah: 30 + 15 = 45 m.","Massa peluru tidak memengaruhi hasil."] },
+  { no:22, materi:"bab2", kisi:15, kesulitan:"Sedang", gambar:G.roda,
+    teks:"Tiga roda P, Q, dan R mempunyai perbandingan jari-jari 1 : 2 : 4. Roda P dan R dihubungkan dengan pita, dan roda Q sepusat dengan roda R. Jika kecepatan sudut roda P = 10 rad/s dan jari-jari roda P = 5 cm, maka besar kecepatan linear roda Q adalah ....",
+    opsi:["50 cm/s","40 cm/s","25 cm/s","20 cm/s","10 cm/s"], kunci:"C",
+    pembahasan:["Jari-jari: r<sub>P</sub> = 5 cm, r<sub>Q</sub> = 10 cm, r<sub>R</sub> = 20 cm.","P dan R dihubungkan pita → kecepatan linear sama: v<sub>R</sub> = v<sub>P</sub> = ω<sub>P</sub>r<sub>P</sub> = 10 × 5 = 50 cm/s.","ω<sub>R</sub> = v<sub>R</sub> / r<sub>R</sub> = 50 / 20 = 2,5 rad/s.","Q sepusat dengan R → ω<sub>Q</sub> = ω<sub>R</sub> = 2,5 rad/s.","v<sub>Q</sub> = ω<sub>Q</sub>r<sub>Q</sub> = 2,5 × 10 = 25 cm/s."] },
+  { no:23, materi:"bab2", kisi:16, kesulitan:"Sedang",
+    teks:"Sebuah mobil mendapat percepatan 5 m/s² selama 4 sekon dari keadaan diam, kemudian mobil diperlambat sebesar 4 m/s² sampai berhenti. Jarak yang ditempuh oleh mobil adalah ....",
+    opsi:["40 m","50 m","60 m","80 m","90 m"], kunci:"E",
+    pembahasan:["Tahap 1: v = at = 5 × 4 = 20 m/s; s<sub>1</sub> = ½at² = ½(5)(16) = 40 m.","Tahap 2: s<sub>2</sub> = v² / (2a) = 400 / 8 = 50 m.","Jarak total = 40 + 50 = 90 m."] },
+  { no:24, materi:"bab2", kisi:16, kesulitan:"Sedang",
+    teks:"Sebuah mobil mula-mula diam, kemudian mesin mobil dihidupkan dan bergerak dengan percepatan tetap 2 m/s². Setelah bergerak selama 20 sekon, mesin mobil dimatikan sehingga mobil mengalami perlambatan tetap dan mobil berhenti 20 sekon kemudian. Jarak yang masih ditempuh mobil mulai dari saat mesin dimatikan sampai berhenti adalah ....",
+    opsi:["800 m","600 m","400 m","200 m","100 m"], kunci:"C",
+    pembahasan:["Kecepatan saat mesin dimatikan: v = at = 2 × 20 = 40 m/s.","Dari 40 m/s sampai berhenti dalam 20 s (perlambatan tetap): s = ½(v<sub>awal</sub> + v<sub>akhir</sub>)t.","s = ½(40 + 0)(20) = 400 m."] },
+  { no:25, materi:"bab3", kisi:17, kesulitan:"Mudah",
+    teks:"Kecenderungan benda untuk mempertahankan keadaan diam atau gerak adalah karena ....",
+    opsi:["massa benda","sifat kelembaman benda","sifat dinamikanya","resultan gayanya","sifat kinetiknya"], kunci:"B",
+    pembahasan:["Hukum I Newton: benda cenderung mempertahankan keadaannya (diam atau bergerak lurus beraturan) jika resultan gaya nol.","Sifat ini disebut kelembaman (inersia)."] },
+  { no:26, materi:"bab3", kisi:18, kesulitan:"Sulit", gambar:G.balok2,
+    teks:"Balok A dan B masing-masing bermassa 8 kg dan 4 kg dihubungkan dengan seutas tali dan ditarik oleh gaya F = 90 N yang membentuk sudut 53° terhadap arah mendatar. Jika koefisien gesek antara balok A dan B dengan lantai sama sebesar 0,5 dan g = 10 m/s², besar percepatan kedua balok A dan B adalah .... (sin 53° = 0,8 dan cos 53° = 0,6)",
+    opsi:["2,50 m/s²","1,75 m/s²","1,50 m/s²","0,75 m/s²","0,50 m/s²"], kunci:"A",
+    pembahasan:["Gaya F menarik balok A (lihat gambar). F<sub>x</sub> = 90 × 0,6 = 54 N; F<sub>y</sub> = 90 × 0,8 = 72 N.","Balok A: N<sub>A</sub> = 80 − 72 = 8 N → f<sub>A</sub> = 0,5 × 8 = 4 N.","Balok B: N<sub>B</sub> = 40 N → f<sub>B</sub> = 0,5 × 40 = 20 N.","a = (F<sub>x</sub> − f<sub>A</sub> − f<sub>B</sub>) / (m<sub>A</sub> + m<sub>B</sub>) = (54 − 4 − 20) / 12 = 2,5 m/s²."],
+    catatan:"Teks soal tidak menyebut balok mana yang ditarik dan sumber tidak menyertakan gambar. Kunci hanya cocok bila F menarik balok A (8 kg), seperti pada gambar di atas." },
+  { no:27, materi:"bab3", kisi:19, kesulitan:"Sedang",
+    teks:"Dua buah balok A dan B berada di atas bidang datar licin dan saling berimpit. Jika massa balok A dan B masing-masing 3 kg dan 5 kg, kemudian balok A didorong dengan gaya mendatar F = 40 N, besar gaya kontak antara balok A dan B adalah ....",
+    opsi:["5 N","8 N","13,3 N","15 N","25 N"], kunci:"E",
+    pembahasan:["Percepatan sistem: a = F / (m<sub>A</sub> + m<sub>B</sub>) = 40 / 8 = 5 m/s².","Gaya kontak adalah satu-satunya gaya yang mendorong B: F<sub>AB</sub> = m<sub>B</sub>a = 5 × 5 = 25 N."] },
+  { no:28, materi:"bab3", kisi:20, kesulitan:"Sedang",
+    teks:"Tiga buah balok A, B, dan C terletak berurutan pada bidang datar yang licin dan dihubungkan tali satu sama lain, kemudian balok C ditarik dengan gaya mendatar F. Jika massa balok A = 6 kg, massa B = 4 kg, dan massa C = 2 kg, perbandingan tegangan tali antara A dan B dengan tegangan tali antara B dan C adalah ....",
+    opsi:["2 : 3","3 : 1","3 : 2","3 : 5","5 : 3"], kunci:"D",
+    pembahasan:["Percepatan sistem: a = F / 12.","Tali A–B hanya menarik A: T<sub>AB</sub> = m<sub>A</sub>a = 6a.","Tali B–C menarik A dan B: T<sub>BC</sub> = (m<sub>A</sub> + m<sub>B</sub>)a = 10a.","T<sub>AB</sub> : T<sub>BC</sub> = 6 : 10 = 3 : 5."] },
+  { no:29, materi:"bab3", kisi:20, kesulitan:"Sedang",
+    teks:"Tiga balok A, B, dan C berada pada bidang datar yang licin masing-masing dengan massa 2 kg, 3 kg, dan 5 kg, satu sama lain dihubungkan dengan tali (T<sub>1</sub> menghubungkan A–B dan T<sub>2</sub> menghubungkan B–C) dan ditarik gaya F = 25 N bersudut 37° pada balok C. Perbandingan besar tegangan tali T<sub>1</sub> dan T<sub>2</sub> adalah ....",
+    opsi:["5 : 2","3 : 2","2 : 5","2 : 3","2 : 1"], kunci:"C",
+    pembahasan:["Lantai licin, sehingga semua balok bergerak dengan percepatan a yang sama.","T<sub>1</sub> hanya menarik A: T<sub>1</sub> = 2a.","T<sub>2</sub> menarik A dan B: T<sub>2</sub> = (2 + 3)a = 5a.","T<sub>1</sub> : T<sub>2</sub> = 2 : 5 (besar F dan sudutnya tidak memengaruhi perbandingan)."] },
+  { no:30, materi:"bab3", kisi:21, kesulitan:"Sulit", gambar:G.katrol,
+    teks:"Dua balok A dan B dengan massa masing-masing 5 kg dan 3 kg dihubungkan dengan sebuah katrol tanpa gesekan. Gaya F diberikan pada katrol dengan arah ke atas. Mula-mula kedua balok dalam keadaan diam di atas lantai. Jika besar gaya F = 60 N, percepatan balok A adalah ....",
+    opsi:["20 m/s²","15 m/s²","5 m/s²","2,5 m/s²","0"], kunci:"E",
+    pembahasan:["Katrol ringan ditarik F, sehingga tegangan tali di kedua sisi: T = F / 2 = 30 N.","Berat A = 5 × 10 = 50 N. Karena T = 30 N < 50 N, tali tidak mampu mengangkat A.","Balok A tetap diam di lantai, sehingga percepatannya 0."] },
+  { no:31, materi:"bab3", kisi:22, kesulitan:"Sulit", gambar:G.meja,
+    teks:"Balok A (15 kg) berada di atas bidang datar dan dihubungkan dengan tali melalui katrol di ujung bidang ke balok B (10 kg) yang tergantung vertikal (massa tali dan katrol diabaikan). Jika lantai kasar dan koefisien gesek kinetiknya 0,2, besar percepatan yang bekerja pada sistem dan tegangan talinya adalah ....",
+    opsi:["4 m/s² dan 90 N","3,2 m/s² dan 72 N","3,0 m/s² dan 30 N","2,8 m/s² dan 72 N","2,0 m/s² dan 72 N"], kunci:"D",
+    pembahasan:["Gaya gesek pada A: f = μ<sub>k</sub>m<sub>A</sub>g = 0,2 × 150 = 30 N.","a = (m<sub>B</sub>g − f) / (m<sub>A</sub> + m<sub>B</sub>) = (100 − 30) / 25 = 2,8 m/s².","Tinjau B: m<sub>B</sub>g − T = m<sub>B</sub>a → T = 10(10 − 2,8) = 72 N."] },
+  { no:32, materi:"bab3", kisi:22, kesulitan:"Sedang", gambar:G.miring,
+    teks:"Dua buah balok: m<sub>1</sub> = 2 kg terletak pada bidang miring licin bersudut 30° yang dihubungkan dengan seutas tali melalui katrol di puncak bidang, dan ujung tali yang lain digantungi beban m<sub>2</sub> = 4 kg. Jika g = 10 m/s² serta massa tali dan katrol diabaikan, percepatan benda dan tegangan tali T adalah ....",
+    opsi:["5 m/s² dan 20 N","5 m/s² dan 10 N","4 m/s² dan 20 N","4 m/s² dan 10 N","2,5 m/s² dan 20 N"], kunci:"A",
+    pembahasan:["Gaya penggerak: m<sub>2</sub>g − m<sub>1</sub>g sin 30° = 40 − 10 = 30 N.","a = 30 / (2 + 4) = 5 m/s².","Tinjau m<sub>2</sub>: m<sub>2</sub>g − T = m<sub>2</sub>a → T = 4(10 − 5) = 20 N."] },
+  { no:33, materi:"bab3", kisi:23, kesulitan:"Sedang",
+    teks:"Dua buah satelit A dan B dengan jari-jari orbit berbeda di mana R<sub>A</sub> : R<sub>B</sub> = 1 : 2. Jika kecepatan orbit satelit B = 50 m/s, kecepatan orbit satelit A adalah ....",
+    opsi:["25 m/s","25√2 m/s","50√2 m/s","100 m/s","100√2 m/s"], kunci:"C",
+    pembahasan:["Kecepatan orbit: v = √(GM / R), sehingga v ∝ 1/√R.","v<sub>A</sub> / v<sub>B</sub> = √(R<sub>B</sub> / R<sub>A</sub>) = √2.","v<sub>A</sub> = 50√2 m/s."] },
+  { no:34, materi:"bab3", kisi:23, kesulitan:"Sulit",
+    teks:"Sebuah satelit mengorbit Bumi pada ketinggian 3.600 km dari permukaan Bumi. Jari-jari Bumi 6.400 km dan gerak satelit dianggap melingkar beraturan. Besar kelajuan satelit jika percepatan gravitasi di permukaan Bumi sebesar 10 m/s² adalah ....",
+    opsi:["4,8 km/s","5,4 km/s","6,4 km/s","7,2 km/s","9,6 km/s"], kunci:"C",
+    pembahasan:["Jari-jari orbit: r = 6.400 + 3.600 = 10.000 km = 10<sup>7</sup> m.","Karena GM = gR², v = √(gR² / r) = R√(g / r).","v = 6,4 × 10<sup>6</sup> × √(10 / 10<sup>7</sup>) = 6,4 × 10<sup>6</sup> × 10<sup>−3</sup> = 6.400 m/s.","v = 6,4 km/s."] },
+  { no:35, materi:"bab3", kisi:24, kesulitan:"Sedang",
+    teks:"Sebuah balok bermassa 5 kg terletak pada bidang miring yang kasar dengan sudut kemiringan 37° mula-mula dalam keadaan diam. Jika besar koefisien gesek kinetik 0,25 dan g = 10 m/s², besar percepatan saat balok menuruni bidang miring adalah ....",
+    opsi:["10 m/s²","7,5 m/s²","6 m/s²","5 m/s²","4 m/s²"], kunci:"E",
+    pembahasan:["Pada bidang miring kasar: a = g(sin θ − μ<sub>k</sub> cos θ).","a = 10(0,6 − 0,25 × 0,8) = 10(0,6 − 0,2) = 4 m/s²."] },
+  { no:36, materi:"bab3", kisi:24, kesulitan:"Sedang",
+    teks:"Sebuah benda berada pada bidang miring kasar dengan sudut kemiringan 37°. Jika permukaan bidang miring kasar dengan koefisien gesek kinetik 0,3 dan g = 10 m/s², percepatan yang bekerja pada benda saat meluncur turun adalah ....",
+    opsi:["1,2 m/s²","2,4 m/s²","3,6 m/s²","6,0 m/s²","8,4 m/s²"], kunci:"C",
+    pembahasan:["a = g(sin θ − μ<sub>k</sub> cos θ).","a = 10(0,6 − 0,3 × 0,8) = 10(0,6 − 0,24) = 3,6 m/s²."] },
+  { no:37, materi:"bab4", kisi:25, kesulitan:"Mudah",
+    teks:"Seorang anak menarik benda bermassa 2 kg dengan gaya 80 N dengan sepotong tali dan membentuk sudut 60°. Usaha yang dilakukan anak tersebut untuk memindahkan benda sejauh 5 meter adalah ....",
+    opsi:["40 Joule","80 Joule","120 Joule","200 Joule","400 Joule"], kunci:"D",
+    pembahasan:["W = F s cos θ.","W = 80 × 5 × cos 60° = 80 × 5 × 0,5 = 200 J."] },
+  { no:38, materi:"bab4", kisi:25, kesulitan:"Mudah",
+    teks:"Untuk menarik balok pada bidang datar diperlukan gaya sebesar 22 N membentuk sudut θ terhadap arah mendatar. Dengan usaha sebesar 33 Joule, balok bergeser 3 m ke kanan. Besar sudut θ tersebut adalah ....",
+    opsi:["60°","57°","45°","37°","30°"], kunci:"A",
+    pembahasan:["W = F s cos θ → 33 = 22 × 3 × cos θ.","cos θ = 33 / 66 = 0,5.","θ = 60°."] },
+  { no:39, materi:"bab4", kisi:26, kesulitan:"Mudah",
+    teks:"Sebuah bola bermassa 1 kg dijatuhkan tanpa kecepatan awal dari atas gedung melewati jendela A di lantai atas ke jendela B di lantai bawah dengan beda tinggi 2,5 m (g = 10 m/s²). Berapa besar usaha untuk perpindahan bola dari jendela A ke jendela B tersebut?",
+    opsi:["5 Joule","15 Joule","20 Joule","25 Joule","50 Joule"], kunci:"D",
+    pembahasan:["Usaha oleh gaya berat: W = mgΔh.","W = 1 × 10 × 2,5 = 25 J."] },
+  { no:40, materi:"bab4", kisi:26, kesulitan:"Mudah",
+    teks:"Sebuah batu yang massanya 2 kg jatuh bebas dari ketinggian 100 m. Jika percepatan gravitasi 10 m/s², maka besar usaha yang dilakukan gaya berat batu sampai ketinggian 20 m adalah ....",
+    opsi:["10 J","20 J","100 J","400 J","1.600 J"], kunci:"E",
+    pembahasan:["Δh = 100 − 20 = 80 m.","W = mgΔh = 2 × 10 × 80 = 1.600 J."] },
+  { no:41, materi:"bab4", kisi:26, kesulitan:"Mudah",
+    teks:"Seorang pekerja menarik ember berisi air yang bermassa 5 kg yang diikat dengan tali, dari ketinggian 5 meter sampai pada ketinggian 20 m. Jika percepatan gravitasi 10 m/s², usaha yang harus dilakukan adalah ....",
+    opsi:["1.750 J","1.500 J","1.000 J","750 J","250 J"], kunci:"D",
+    pembahasan:["Usaha = perubahan energi potensial: W = mg(h<sub>2</sub> − h<sub>1</sub>).","W = 5 × 10 × (20 − 5) = 750 J."] },
+  { no:42, materi:"bab4", kisi:27, kesulitan:"Mudah",
+    teks:"Sebuah balok ditahan di puncak bidang miring licin dengan ketinggian h = 5 m dan sudut kemiringan 30°. Ketika dilepas balok meluncur tanpa gesekan sepanjang bidang miring. Kecepatan balok ketika tiba di dasar bidang miring adalah ....",
+    opsi:["6 m/s","8 m/s","10 m/s","12 m/s","16 m/s"], kunci:"C",
+    pembahasan:["Kekekalan energi mekanik: mgh = ½mv².","v = √(2gh) = √(2 × 10 × 5) = √100 = 10 m/s.","Pada bidang licin, sudut kemiringan tidak memengaruhi kecepatan di dasar."] },
+  { no:43, materi:"bab4", kisi:28, kesulitan:"Sedang",
+    teks:"Sebuah bola bermassa 0,1 kg dilempar mendatar dengan kecepatan 6 m/s dari atap gedung yang tingginya 5 m. Jika percepatan gravitasi di tempat tersebut 10 m/s², maka energi kinetik bola pada ketinggian 2 m adalah ....",
+    opsi:["6,8 Joule","4,8 Joule","3,8 Joule","3 Joule","2 Joule"], kunci:"B",
+    pembahasan:["Ek awal = ½ × 0,1 × 6² = 1,8 J.","Penurunan energi potensial dari 5 m ke 2 m: mgΔh = 0,1 × 10 × 3 = 3 J.","Ek di ketinggian 2 m = 1,8 + 3 = 4,8 J."] },
+  { no:44, materi:"bab4", kisi:29, kesulitan:"Sedang",
+    teks:"Sebuah benda jatuh bebas dari posisi A pada ketinggian h di atas tanah. Perbandingan energi potensial dan energi kinetik benda ketika sampai di titik B yang berada pada ketinggian ¼h di atas tanah adalah ....",
+    opsi:["3 : 2","3 : 1","2 : 1","2 : 3","1 : 3"], kunci:"E",
+    pembahasan:["Energi mekanik = mgh (di A benda diam).","Di B: Ep = mg(¼h).","Ek = mgh − ¼mgh = ¾mgh.","Ep : Ek = ¼ : ¾ = 1 : 3."] },
+  { no:45, materi:"bab4", kisi:29, kesulitan:"Sedang",
+    teks:"Sebuah balok bermassa m kg dilepaskan dari puncak bidang miring yang licin dengan ketinggian h dan sudut kemiringan 30°. Perbandingan energi potensial dan energi kinetik balok ketika berada di titik M pada ketinggian ⅓h adalah ....",
+    opsi:["Ep : Ek = 1 : 3","Ep : Ek = 1 : 2","Ep : Ek = 2 : 1","Ep : Ek = 2 : 3","Ep : Ek = 3 : 2"], kunci:"B",
+    pembahasan:["Energi mekanik = mgh.","Di M: Ep = ⅓mgh; Ek = mgh − ⅓mgh = ⅔mgh.","Ep : Ek = ⅓ : ⅔ = 1 : 2."] },
+  { no:46, materi:"bab4", kisi:30, kesulitan:"Sedang",
+    teks:"Sebuah mesin derek mengangkut sebuah mobil. Usaha yang dilakukan mesin derek sebesar 25.000 J. Tali penarik mobil membentuk sudut 45° dan mesin derek berhasil memindahkan mobil sejauh 100 m. Gaya yang dilakukan mesin derek pada mobil sebesar ....",
+    opsi:["100√2 N","125√2 N","150√2 N","200√2 N","250√2 N"], kunci:"E",
+    pembahasan:["W = F s cos 45° → 25.000 = F × 100 × ½√2.","F = 25.000 / (50√2) = 500 / √2.","F = 250√2 N."] },
+  { no:47, materi:"bab4", kisi:31, kesulitan:"Sedang",
+    teks:"Odi mengendarai mobil bermassa 4.000 kg di jalan lurus dengan kecepatan 25 m/s. Karena melihat kemacetan dari jauh dia mengerem mobil sehingga kecepatan mobilnya berkurang secara teratur menjadi 15 m/s. Besar usaha oleh gaya pengereman adalah ....",
+    opsi:["200 kJ","300 kJ","400 kJ","700 kJ","800 kJ"], kunci:"E",
+    pembahasan:["Usaha = perubahan energi kinetik: W = ½m(v<sub>2</sub>² − v<sub>1</sub>²).","W = ½ × 4.000 × (15² − 25²) = 2.000 × (225 − 625) = −800.000 J.","Besar usaha pengereman = 800 kJ (tanda negatif menunjukkan gaya melawan gerak)."] },
+  { no:48, materi:"bab4", kisi:32, kesulitan:"Sedang",
+    teks:"Sebuah benda bermassa 4 kg bergerak dengan kecepatan 8 m/s. Akibat gaya tahanan gesekan antara benda dengan lantai, benda mengalami perlambatan 3 m/s² hingga berhenti. Besar usaha untuk mengatasi gaya gesekan tersebut adalah ....",
+    opsi:["256 Joule","240 Joule","176 Joule","128 Joule","120 Joule"], kunci:"D",
+    pembahasan:["Usaha gaya gesek = perubahan energi kinetik sampai berhenti.","W = ½mv² = ½ × 4 × 8² = 128 J.","Cara lain: f = ma = 12 N; s = v²/(2a) = 64/6 m; W = f s = 12 × 64/6 = 128 J."] },
+  { no:49, materi:"bab5", kisi:33, kesulitan:"Sedang",
+    teks:"Pada permainan bola kasti, bola bermassa 0,5 kg mula-mula bergerak dengan kecepatan 2 m/s. Kemudian bola tersebut dipukul dengan gaya F berlawanan dengan gerak bola, sehingga kecepatan bola berubah menjadi 6 m/s. Bila bola bersentuhan dengan pemukul selama 0,01 sekon, maka besar perubahan momentumnya adalah ....",
+    opsi:["8 kg·m/s","6 kg·m/s","5 kg·m/s","4 kg·m/s","2 kg·m/s"], kunci:"D",
+    pembahasan:["Gaya berlawanan arah gerak membuat bola berbalik. Ambil arah awal positif: v<sub>1</sub> = +2 m/s, v<sub>2</sub> = −6 m/s.","Δp = m(v<sub>2</sub> − v<sub>1</sub>) = 0,5(−6 − 2) = −4 kg·m/s.","Besar perubahan momentum = 4 kg·m/s."] },
+  { no:50, materi:"bab5", kisi:33, kesulitan:"Sedang",
+    teks:"Sebuah bola pada permainan softball bermassa 0,15 kg dilempar horizontal ke kanan dengan kelajuan 20 m/s. Setelah dipukul bola bergerak ke kiri dengan kelajuan 20 m/s. Impuls yang diberikan kayu pemukul pada bola adalah ....",
+    opsi:["3 N·s","−3 N·s","6 N·s","−6 N·s","0 N·s"], kunci:"D",
+    pembahasan:["Ambil arah kanan positif: v<sub>1</sub> = +20 m/s, v<sub>2</sub> = −20 m/s.","I = m(v<sub>2</sub> − v<sub>1</sub>) = 0,15(−20 − 20) = −6 N·s.","Tanda negatif menunjukkan impuls berarah ke kiri."] },
+  { no:51, materi:"bab5", kisi:34, kesulitan:"Sedang",
+    teks:"Sebuah peluru karet berbentuk bola bermassa 60 gram ditembakkan horizontal menuju tembok dengan kecepatan 50 m/s. Jika bola dipantulkan dengan laju sama, maka besar impuls yang diterima bola adalah ....",
+    opsi:["12 N·s","6 N·s","5 N·s","3 N·s","2 N·s"], kunci:"B",
+    pembahasan:["m = 60 g = 0,06 kg. Bola berbalik arah dengan laju sama.","I = m(v<sub>2</sub> − v<sub>1</sub>) = 0,06(−50 − 50) = −6 N·s.","Besar impuls = 6 N·s."] },
+  { no:52, materi:"bab5", kisi:35, kesulitan:"Sedang",
+    teks:"Bola pingpong bermassa 5 gram jatuh bebas dari ketinggian tertentu (g = 10 m/s²). Saat menumbuk lantai kecepatan bola 6 m/s dan sesaat setelah menumbuk lantai bola terpantul ke atas dengan kecepatan 4 m/s. Besar impuls yang bekerja pada bola adalah ....",
+    opsi:["0,50 N·s","0,25 N·s","0,10 N·s","0,05 N·s","0,01 N·s"], kunci:"D",
+    pembahasan:["m = 5 g = 0,005 kg. Ambil arah ke atas positif: v<sub>1</sub> = −6 m/s, v<sub>2</sub> = +4 m/s.","I = m(v<sub>2</sub> − v<sub>1</sub>) = 0,005(4 + 6) = 0,05 N·s."] },
+  { no:53, materi:"bab5", kisi:36, kesulitan:"Sulit",
+    teks:"Sebuah benda bermassa 2 kg jatuh bebas dari ketinggian 10 meter di atas tanah. Benda tersebut kemudian terpantul di lantai sehingga mencapai ketinggian 2,5 meter. Jika g = 10 m/s², maka besar impuls yang bekerja pada benda adalah ....",
+    opsi:["4 N·s","10 N·s","10√2 N·s","20√2 N·s","30√2 N·s"], kunci:"E",
+    pembahasan:["Kecepatan saat menumbuk lantai: v<sub>1</sub> = √(2gh<sub>1</sub>) = √200 = 10√2 m/s (ke bawah).","Kecepatan sesaat setelah memantul: v<sub>2</sub> = √(2gh<sub>2</sub>) = √50 = 5√2 m/s (ke atas).","I = m(v<sub>2</sub> + v<sub>1</sub>) = 2(5√2 + 10√2) = 30√2 N·s."] },
+  { no:54, materi:"bab5", kisi:36, kesulitan:"Sedang",
+    teks:"Sebuah bola bermassa 0,2 kg dilepas dari ketinggian 20 m tanpa kecepatan awal. Bola kemudian mengenai lantai dan terpantul kembali sampai ketinggian 5 m (g = 10 m/s²). Besar impuls yang bekerja pada bola adalah ....",
+    opsi:["2 N·s","4 N·s","6 N·s","8 N·s","10 N·s"], kunci:"C",
+    pembahasan:["v<sub>1</sub> = √(2 × 10 × 20) = 20 m/s (ke bawah).","v<sub>2</sub> = √(2 × 10 × 5) = 10 m/s (ke atas).","I = m(v<sub>2</sub> + v<sub>1</sub>) = 0,2(10 + 20) = 6 N·s."] },
+  { no:55, materi:"bab5", kisi:37, kesulitan:"Sedang",
+    teks:"Dua buah benda bermassa sama bergerak pada satu garis lurus saling mendekati: benda (1) bergerak ke kanan dengan laju 8 m/s dan benda (2) bergerak ke kiri dengan laju 10 m/s. Jika v'<sub>2</sub> adalah kecepatan benda (2) setelah tumbukan ke kanan dengan laju 5 m/s, maka besar kecepatan v'<sub>1</sub> benda (1) setelah tumbukan adalah ....",
+    opsi:["7 m/s","9 m/s","13 m/s","15 m/s","17 m/s"], kunci:"A",
+    pembahasan:["Ambil arah kanan positif. Kekekalan momentum (massa sama, m dapat dicoret): v<sub>1</sub> + v<sub>2</sub> = v'<sub>1</sub> + v'<sub>2</sub>.","8 + (−10) = v'<sub>1</sub> + 5 → v'<sub>1</sub> = −7 m/s.","Besar kecepatan benda (1) = 7 m/s (arah ke kiri)."] },
+  { no:56, materi:"bab5", kisi:37, kesulitan:"Sedang",
+    teks:"Dua buah bola A dan B memiliki massa sama bergerak saling mendekat masing-masing dengan kecepatan 4 m/s (ke kanan) dan 6 m/s (ke kiri). Keduanya kemudian bertumbukan dan kecepatan benda B setelah bertumbukan 4 m/s dengan arah berlawanan dengan gerak semula. Besar kecepatan bola A sesaat setelah tumbukan adalah ....",
+    opsi:["2 m/s","2,5 m/s","4 m/s","5 m/s","6 m/s"], kunci:"E",
+    pembahasan:["Arah kanan positif: v<sub>A</sub> = +4, v<sub>B</sub> = −6, v'<sub>B</sub> = +4 m/s (berbalik ke kanan).","Massa sama: 4 + (−6) = v'<sub>A</sub> + 4 → v'<sub>A</sub> = −6 m/s.","Besar kecepatan A = 6 m/s (arah ke kiri)."] },
+  { no:57, materi:"bab5", kisi:38, kesulitan:"Mudah",
+    teks:"Sebutir peluru 20 gram bergerak dengan kecepatan 10 m/s arah mendatar menumbuk balok bermassa 60 gram yang sedang diam di atas lantai. Jika peluru tertahan di dalam balok, maka kecepatan balok sekarang adalah ....",
+    opsi:["1,0 m/s","1,5 m/s","2,0 m/s","2,5 m/s","3,0 m/s"], kunci:"D",
+    pembahasan:["Tumbukan tidak lenting sama sekali: m<sub>p</sub>v<sub>p</sub> = (m<sub>p</sub> + m<sub>b</sub>)v'.","20 × 10 = (20 + 60)v' → v' = 200 / 80 = 2,5 m/s."] },
+  { no:58, materi:"bab5", kisi:39, kesulitan:"Mudah",
+    teks:"Dua bola A dan B bermassa sama mula-mula bergerak searah ke kanan dengan kecepatan masing-masing v<sub>A</sub> = 2 m/s dan v<sub>B</sub> = 1 m/s. Kedua bola kemudian bertumbukan tidak lenting sama sekali. Kecepatan bola A dan B setelah tumbukan adalah ....",
+    opsi:["½ m/s","1 m/s","1½ m/s","2 m/s","2½ m/s"], kunci:"C",
+    pembahasan:["Tidak lenting sama sekali → kedua bola bergerak bersama: mv<sub>A</sub> + mv<sub>B</sub> = 2mv'.","v' = (2 + 1) / 2 = 1,5 m/s = 1½ m/s."] },
+  { no:59, materi:"bab5", kisi:39, kesulitan:"Sulit",
+    teks:"Dua benda A (3 kg) dan B (5 kg) bergerak searah dengan kecepatan masing-masing 8 m/s dan 4 m/s. Apabila benda A menumbuk benda B secara lenting sempurna, maka kecepatan masing-masing benda setelah tumbukan adalah ....",
+    opsi:["3 m/s dan 7 m/s","6 m/s dan 10 m/s","4,25 m/s dan 10 m/s","5,5 m/s dan 9,5 m/s","8 m/s dan 4 m/s"], kunci:"A",
+    pembahasan:["Kekekalan momentum: 3(8) + 5(4) = 3v'<sub>A</sub> + 5v'<sub>B</sub> → 44 = 3v'<sub>A</sub> + 5v'<sub>B</sub>.","Lenting sempurna (e = 1): v'<sub>B</sub> − v'<sub>A</sub> = v<sub>A</sub> − v<sub>B</sub> = 4 → v'<sub>B</sub> = v'<sub>A</sub> + 4.","44 = 3v'<sub>A</sub> + 5(v'<sub>A</sub> + 4) → 8v'<sub>A</sub> = 24 → v'<sub>A</sub> = 3 m/s.","v'<sub>B</sub> = 3 + 4 = 7 m/s."],
+    catatan:"Kunci di sumber tertulis D (5,5 m/s dan 9,5 m/s). Pilihan itu tidak memenuhi kekekalan momentum (3 × 5,5 + 5 × 9,5 = 64 ≠ 44), sehingga kunci diperbaiki menjadi 3 m/s dan 7 m/s atas persetujuan penyusun." },
+  { no:60, materi:"bab5", kisi:40, kesulitan:"Mudah",
+    teks:"Sebutir peluru bermassa 40 gram bergerak dengan kecepatan 100 m/s arah mendatar menumbuk balok kayu bermassa 960 gram yang diam di atas bidang datar. Jika peluru tertahan di dalam balok, maka kecepatan keduanya menjadi ....",
+    opsi:["40 m/s","36 m/s","24 m/s","12 m/s","4 m/s"], kunci:"E",
+    pembahasan:["m<sub>p</sub>v<sub>p</sub> = (m<sub>p</sub> + m<sub>b</sub>)v'.","40 × 100 = (40 + 960)v' → v' = 4.000 / 1.000 = 4 m/s."] }
+  ]
+}
+]};
+})();
+</script>
+
+<script>
+{
+const BANK = window.BANK_SOAL || {paket:[]};
+const HURUF = "ABCDE";
+const K_HIST = "psas_riwayat_v1", K_SESI = "psas_sesi_v1", K_TEMA = "psas_tema_v1";
+const app = document.getElementById("app");
+const ov = document.getElementById("ov"), sheet = document.getElementById("sheet");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- penyimpanan aman ---------- */
+let storageOk = true;
+try { const t = "__uji"; localStorage.setItem(t, "1"); localStorage.removeItem(t); } catch (e) { storageOk = false; }
+function sGet(k, def){ if(!storageOk) return def; try { const v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch(e){ return def; } }
+function sSet(k, v){ if(!storageOk) return false; try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+function sDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+let warnedSesi = false;
+
+/* ---------- tema ---------- */
+const temaBtn = document.getElementById("tema");
+const IKON_BULAN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const IKON_MATAHARI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>';
+function isDark(){ const t = document.documentElement.dataset.theme; if (t) return t === "dark"; return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches; }
+function paintTema(){ temaBtn.innerHTML = isDark() ? IKON_MATAHARI : IKON_BULAN; temaBtn.setAttribute("aria-label", isDark() ? "Ganti ke mode terang" : "Ganti ke mode gelap"); }
+const temaSimpan = sGet(K_TEMA, null);
+if (temaSimpan === "dark" || temaSimpan === "light") document.documentElement.dataset.theme = temaSimpan;
+paintTema();
+temaBtn.addEventListener("click", () => { const n = isDark() ? "light" : "dark"; document.documentElement.dataset.theme = n; sSet(K_TEMA, n); paintTema(); });
+if (window.matchMedia) { try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintTema); } catch(e){} }
+
+/* ---------- util ---------- */
+let toastT;
+function toast(msg){ const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 4200); }
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function fmtWaktu(ms){ ms = Math.max(0, ms); const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), d = s % 60; const p = n => String(n).padStart(2, "0"); return (h ? h + ":" + p(m) : p(m)) + ":" + p(d); }
+function fmtTgl(t){ try { return new Date(t).toLocaleString("id-ID", {day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit"}); } catch(e){ return new Date(t).toISOString().slice(0,16).replace("T"," "); } }
+function menit(ms){ const m = Math.round(ms / 60000); return m < 1 ? "kurang dari 1 menit" : m + " menit"; }
+const paketById = id => BANK.paket.find(p => p.id === id);
+const materiOf = (P, id) => P.materi.find(m => m.id === id) || {nama:id, bab:"?"};
+function ask(judul, isi, ok, batal){
+  return new Promise(res => {
+    sheet.innerHTML = `<h3>${esc(judul)}</h3><p class="muted">${isi}</p><div class="row" style="margin-top:14px"><button class="btn" id="aNo">${esc(batal || "Batal")}</button><button class="btn pri" id="aYes">${esc(ok)}</button></div>`;
+    ov.hidden = false;
+    const done = v => { ov.hidden = true; res(v); };
+    sheet.querySelector("#aYes").onclick = () => done(true);
+    sheet.querySelector("#aNo").onclick = () => done(false);
+    ov.onclick = e => { if (e.target === ov) done(false); };
+    sheet.querySelector("#aYes").focus();
+  });
+}
+function closeSheet(){ ov.hidden = true; ov.onclick = null; }
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden) closeSheet(); });
+
+/* ---------- state ---------- */
+let S = null, tick = null, filter = "semua";
+let form = { nama: "", kelas: "", semester: "" };
+function saveSesi(){ if (!S || S.done) return; if (!sSet(K_SESI, S) && !warnedSesi && storageOk) { warnedSesi = true; toast("Progres tidak bisa disimpan di perangkat. Jangan tutup halaman sampai selesai."); } }
+
+/* ---------- tampilan: beranda ---------- */
+function viewHome(){
+  document.body.className = ""; stopTimer();
+  const kelasList = [...new Set(BANK.paket.map(p => p.kelas))];
+  if (!form.kelas || !kelasList.includes(form.kelas)) form.kelas = kelasList[0] || "";
+  const semList = BANK.paket.filter(p => p.kelas === form.kelas).map(p => p.semester);
+  if (!semList.includes(form.semester)) form.semester = semList[0] || "";
+  const sesi = sGet(K_SESI, null);
+  const sesiP = sesi && !sesi.done && paketById(sesi.paketId);
+  const hist = sGet(K_HIST, []);
+  const histOk = Array.isArray(hist) ? hist : [];
+  app.innerHTML = `
+    <h1>Latihan soal Asesmen Akhir Semester</h1>
+    <p class="muted">Kerjakan latihan seperti ujian sungguhan: ada timer, lembar jawab, nilai per materi, dan pembahasan langkah demi langkah.</p>
+    ${storageOk ? "" : `<div class="notice">Penyimpanan di perangkat ini tidak tersedia (misalnya mode penyamaran atau diblokir browser). Latihan tetap bisa dikerjakan, tetapi riwayat nilai tidak akan tersimpan.</div>`}
+    ${sesiP ? `<div class="card paper"><b>Latihan belum selesai</b><p class="small muted" style="margin:4px 0 12px">${esc(sesi.nama)} · ${esc(sesiP.mapel)} ${esc(sesiP.kelas)} ${esc(sesiP.semester)} · ${Object.keys(sesi.jawab).length}/${sesi.urutan.length} dijawab · sisa ${fmtWaktu(sesi.selesaiPada - Date.now())}</p>
+      <div class="row"><button class="btn pri" id="bLanjut">Lanjutkan</button><button class="btn" id="bBuang">Hapus</button></div></div>` : ""}
+    <form class="card" id="fMulai" novalidate>
+      <label for="nama">Nama lengkap</label>
+      <input id="nama" autocomplete="name" maxlength="40" placeholder="Tulis namamu" value="${esc(form.nama)}">
+      <div class="err" id="eNama"></div>
+      <label for="kelas">Kelas</label>
+      <select id="kelas">${kelasList.map(k => `<option ${k === form.kelas ? "selected" : ""}>${esc(k)}</option>`).join("")}</select>
+      <label for="semester">Semester</label>
+      <select id="semester">${semList.map(s => `<option ${s === form.semester ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>
+      <button class="btn pri block" style="margin-top:18px" type="submit">Lihat ringkasan paket</button>
+    </form>
+    <h2>Riwayat nilai</h2>
+    ${histOk.length ? `<ul class="hist">${histOk.slice(0, 15).map(h => `<li><div><b>${esc(h.nama)}</b><div class="small muted">${esc(h.mapel)} ${esc(h.kelas)} ${esc(h.semester)} · ${fmtTgl(h.t)}${h.acak ? " · diacak" : ""}</div><div class="small muted">Benar ${h.benar} · Salah ${h.salah} · Kosong ${h.kosong}</div></div><div class="sc">${h.nilai}</div></li>`).join("")}</ul>
+      <button class="link" id="bHapusHist">Hapus riwayat</button>` : `<p class="muted">${storageOk ? "Belum ada riwayat. Nilai akan tersimpan di perangkat ini setelah kamu menyelesaikan latihan." : "Riwayat tidak tersedia di perangkat ini."}</p>`}`;
+  const fN = app.querySelector("#nama");
+  fN.addEventListener("input", () => { form.nama = fN.value; });
+  app.querySelector("#kelas").addEventListener("change", e => { form.kelas = e.target.value; form.semester = ""; form.nama = fN.value; viewHome(); });
+  app.querySelector("#semester").addEventListener("change", e => { form.semester = e.target.value; });
+  app.querySelector("#fMulai").addEventListener("submit", e => {
+    e.preventDefault();
+    form.nama = fN.value.trim().replace(/\s+/g, " ");
+    if (form.nama.length < 2) { app.querySelector("#eNama").textContent = "Isi nama terlebih dahulu (minimal 2 huruf)."; fN.focus(); return; }
+    const P = BANK.paket.find(p => p.kelas === form.kelas && p.semester === form.semester);
+    if (!P) { toast("Paket soal untuk pilihan ini belum tersedia."); return; }
+    viewRingkasan(P);
+  });
+  if (sesiP) {
+    app.querySelector("#bLanjut").onclick = () => { S = sesi; if (Date.now() >= S.selesaiPada) selesai(true); else viewKerja(); };
+    app.querySelector("#bBuang").onclick = async () => { if (await ask("Hapus latihan yang belum selesai?", "Jawaban yang sudah diisi akan hilang.", "Hapus")) { sDel(K_SESI); viewHome(); } };
+  }
+  const bh = app.querySelector("#bHapusHist");
+  if (bh) bh.onclick = async () => { if (await ask("Hapus semua riwayat nilai?", "Riwayat di perangkat ini akan dihapus permanen.", "Hapus")) { sDel(K_HIST); viewHome(); } };
+  window.scrollTo(0, 0);
+}
+
+/* ---------- tampilan: ringkasan paket ---------- */
+function viewRingkasan(P){
+  const per = P.materi.map(m => ({ m, n: P.soal.filter(q => q.materi === m.id) }));
+  const kes = ["Mudah","Sedang","Sulit"].map(k => k + " " + P.soal.filter(q => q.kesulitan === k).length).join(" · ");
+  app.innerHTML = `
+    <p class="meta"><span class="tag">${esc(P.mapel)}</span><span class="tag">Kelas ${esc(P.kelas)}</span><span class="tag">Semester ${esc(P.semester)}</span><span class="tag">TP ${esc(P.tahunPelajaran)}</span></p>
+    <h1>${esc(P.judul)}</h1>
+    <p class="muted">Peserta: <b style="color:var(--ink)">${esc(form.nama)}</b></p>
+    <div class="stats">
+      <div class="stat"><b>${P.soal.length}</b><span>soal</span></div>
+      <div class="stat"><b>${P.durasiMenit}</b><span>menit</span></div>
+      <div class="stat"><b>${P.materi.length}</b><span>materi</span></div>
+    </div>
+    <p class="small muted">${esc(P.bentuk)} · Kesulitan (estimasi): ${kes}</p>
+    <h2>Materi sesuai kisi-kisi</h2>
+    <table class="stack"><thead><tr><th>Bab</th><th>Materi</th><th>Kisi-kisi</th><th>Soal</th><th>Fokus</th></tr></thead><tbody>
+      ${per.map(x => `<tr><td>${x.m.bab}</td><td><b>${esc(x.m.nama)}</b></td><td>${esc(x.m.kisi)}</td><td class="n">${x.n.length} soal (no. ${x.n[0] ? x.n[0].no : "-"}–${x.n.length ? x.n[x.n.length-1].no : "-"})</td><td>${esc(x.m.fokus)}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="notice"><b>Petunjuk.</b> ${esc(P.petunjuk)} Waktu berjalan terus setelah kamu menekan Mulai, dan jawaban otomatis dikumpulkan saat waktu habis.</div>
+    <p class="small muted">${esc(P.catatanPaket || "")}</p>
+    <div class="row" style="margin-top:16px"><button class="btn" id="bBalik">Kembali</button><button class="btn pri" id="bMulai">Mulai mengerjakan</button></div>`;
+  app.querySelector("#bBalik").onclick = viewHome;
+  app.querySelector("#bMulai").onclick = () => mulai(P, false);
+  window.scrollTo(0, 0);
+}
+
+function mulai(P, acak){
+  const idx = P.soal.map((_, i) => i);
+  const urutan = acak ? shuffle(idx) : idx;
+  const opsiUrut = {};
+  idx.forEach(i => { const o = P.soal[i].opsi.map((_, k) => k); opsiUrut[i] = acak ? shuffle(o) : o; });
+  S = { paketId: P.id, nama: form.nama, kelas: P.kelas, semester: P.semester, urutan, opsiUrut, jawab: {}, pos: 0, mulaiPada: Date.now(), selesaiPada: Date.now() + P.durasiMenit * 60000, acak, done: false };
+  warnedSesi = false; saveSesi(); viewKerja();
+}
+
+/* ---------- tampilan: mengerjakan ---------- */
+function stopTimer(){ if (tick) { clearInterval(tick); tick = null; } }
+function updTimer(){
+  const el = document.getElementById("timer"); if (!el || !S) return;
+  const sisa = S.selesaiPada - Date.now();
+  el.textContent = fmtWaktu(sisa);
+  el.classList.toggle("warn", sisa <= 5 * 60000);
+  if (sisa <= 0) { stopTimer(); closeSheet(); toast("Waktu habis. Jawaban dikumpulkan otomatis."); selesai(true); }
+}
+function viewKerja(){
+  document.body.className = "kerja";
+  const P = paketById(S.paketId), n = S.urutan.length, si = S.urutan[S.pos], q = P.soal[si], m = materiOf(P, q.materi);
+  const terjawab = Object.keys(S.jawab).length, pilih = S.jawab[si];
+  app.innerHTML = `
+    <div class="bar"><button class="pill" id="bSheet" aria-label="Buka lembar jawab">Lembar jawab · ${terjawab}/${n}</button><span class="timer" id="timer" aria-label="Sisa waktu">--:--</span></div>
+    <div class="prog" aria-hidden="true"><i style="width:${terjawab / n * 100}%"></i></div>
+    <article>
+      <p class="meta"><b style="color:var(--ink);font-size:16px">Soal ${S.pos + 1} dari ${n}</b><span class="tag">Bab ${m.bab} · ${esc(m.nama)}</span><span class="tag">${esc(q.kesulitan)}</span></p>
+      <div class="teks">${q.teks}</div>
+      ${q.gambar ? `<figure class="g">${q.gambar}</figure>` : ""}
+      <div class="opsi" role="radiogroup" aria-label="Pilihan jawaban">
+        ${S.opsiUrut[si].map((oi, k) => `<button class="op ${pilih === oi ? "on" : ""}" role="radio" aria-checked="${pilih === oi}" data-oi="${oi}"><span class="bub">${HURUF[k]}</span><span>${q.opsi[oi]}</span></button>`).join("")}
+      </div>
+      ${pilih != null ? `<button class="link" id="bClear">Hapus jawaban soal ini</button>` : `<p class="small muted">Belum dijawab.</p>`}
+    </article>
+    <nav class="nav"><div class="in"><button class="btn" id="bPrev" ${S.pos === 0 ? "disabled" : ""}>‹ Sebelumnya</button><button class="btn pri" id="bNext">${S.pos === n - 1 ? "Selesai" : "Berikutnya ›"}</button></div></nav>`;
+  app.querySelectorAll(".op").forEach(b => b.onclick = () => { S.jawab[si] = +b.dataset.oi; saveSesi(); viewKerja(); });
+  const bc = app.querySelector("#bClear"); if (bc) bc.onclick = () => { delete S.jawab[si]; saveSesi(); viewKerja(); };
+  app.querySelector("#bPrev").onclick = () => go(S.pos - 1);
+  app.querySelector("#bNext").onclick = () => S.pos === n - 1 ? konfirmasi() : go(S.pos + 1);
+  app.querySelector("#bSheet").onclick = bukaLJK;
+  stopTimer(); updTimer(); tick = setInterval(updTimer, 1000);
+}
+function go(i){ S.pos = Math.max(0, Math.min(S.urutan.length - 1, i)); saveSesi(); viewKerja(); window.scrollTo(0, 0); }
+function bukaLJK(){
+  const n = S.urutan.length, belum = n - Object.keys(S.jawab).length;
+  sheet.innerHTML = `<h3>Lembar jawab</h3>
+    <p class="small muted">${belum ? `<b style="color:var(--red)">${belum} soal belum dijawab.</b> ` : "Semua soal sudah dijawab. "}Ketuk nomor untuk pindah soal.</p>
+    <div class="legend"><span><i class="f"></i>Sudah dijawab</span><span><i></i>Belum dijawab</span></div>
+    <div class="ljk">${S.urutan.map((si, p) => `<button class="${S.jawab[si] != null ? "isi" : ""} ${p === S.pos ? "cur" : ""}" data-p="${p}" aria-label="Soal ${p + 1}${S.jawab[si] != null ? ", sudah dijawab" : ", belum dijawab"}">${p + 1}</button>`).join("")}</div>
+    <div class="row"><button class="btn" id="sTutup">Tutup</button><button class="btn pri" id="sKumpul">Kumpulkan jawaban</button></div>`;
+  ov.hidden = false;
+  ov.onclick = e => { if (e.target === ov) closeSheet(); };
+  sheet.querySelectorAll(".ljk button").forEach(b => b.onclick = () => { closeSheet(); go(+b.dataset.p); });
+  sheet.querySelector("#sTutup").onclick = closeSheet;
+  sheet.querySelector("#sKumpul").onclick = () => { closeSheet(); konfirmasi(); };
+}
+async function konfirmasi(){
+  const n = S.urutan.length, belum = n - Object.keys(S.jawab).length;
+  const ok = await ask("Kumpulkan jawaban?", belum ? `Masih ada <b>${belum} soal kosong</b>. Soal kosong dihitung tidak mendapat nilai.` : "Semua soal sudah dijawab. Setelah dikumpulkan, jawaban tidak bisa diubah.", "Kumpulkan", "Periksa lagi");
+  if (ok) selesai(false);
+  else if (belum) bukaLJK();
+}
+
+/* ---------- penilaian ---------- */
+function nilaiSesi(){
+  const P = paketById(S.paketId);
+  let benar = 0, salah = 0, kosong = 0;
+  const per = {}; P.materi.forEach(m => per[m.id] = { benar: 0, total: 0 });
+  S.urutan.forEach(si => {
+    const q = P.soal[si], kunci = HURUF.indexOf(q.kunci), j = S.jawab[si];
+    if (!per[q.materi]) per[q.materi] = { benar: 0, total: 0 };
+    per[q.materi].total++;
+    if (j == null) kosong++; else if (j === kunci) { benar++; per[q.materi].benar++; } else salah++;
+  });
+  return { benar, salah, kosong, total: S.urutan.length, nilai: Math.round(benar / S.urutan.length * 100), per };
+}
+function selesai(otomatis){
+  stopTimer();
+  const P = paketById(S.paketId);
+  S.done = true; S.selesaiNyata = Math.min(Date.now(), S.selesaiPada);
+  S.hasil = nilaiSesi();
+  sDel(K_SESI);
+  const entri = { t: Date.now(), nama: S.nama, mapel: P.mapel, kelas: P.kelas, semester: P.semester, paketId: P.id, nilai: S.hasil.nilai, benar: S.hasil.benar, salah: S.hasil.salah, kosong: S.hasil.kosong, acak: S.acak, durasiMs: S.selesaiNyata - S.mulaiPada };
+  let simpanOk = false;
+  if (storageOk) {
+    const h = sGet(K_HIST, []); const list = Array.isArray(h) ? h : [];
+    list.unshift(entri);
+    simpanOk = sSet(K_HIST, list.slice(0, 50));
+  }
+  S.simpanOk = simpanOk;
+  if (storageOk && !simpanOk) toast("Nilai gagal disimpan ke riwayat (penyimpanan penuh atau diblokir).");
+  viewHasil(otomatis);
+}
+
+/* ---------- tampilan: hasil ---------- */
+function viewHasil(otomatis){
+  document.body.className = "";
+  const P = paketById(S.paketId), H = S.hasil;
+  app.innerHTML = `
+    <p class="meta"><span class="tag">${esc(P.mapel)} ${esc(P.kelas)} · ${esc(P.semester)}</span>${S.acak ? `<span class="tag">Soal & opsi diacak</span>` : ""}</p>
+    <div class="nilai"><div class="cap" aria-label="Nilai ${H.nilai}"><div><b>${H.nilai}</b><span>NILAI</span></div></div>
+      <div><h1 style="font-size:28px;margin:0 0 6px">${H.nilai >= 75 ? "Bagus sekali" : H.nilai >= 60 ? "Hampir sampai" : "Ayo pelajari lagi"}, ${esc(S.nama.split(" ")[0])}</h1>
+      <p class="small muted" style="margin:0">${otomatis ? "Waktu habis, jawaban dikumpulkan otomatis. " : ""}Waktu dipakai ${menit(S.selesaiNyata - S.mulaiPada)}.</p></div></div>
+    <div class="stats">
+      <div class="stat ok"><b>${H.benar}</b><span>benar</span></div>
+      <div class="stat bad"><b>${H.salah}</b><span>salah</span></div>
+      <div class="stat em"><b>${H.kosong}</b><span>kosong</span></div>
+    </div>
+    ${storageOk ? (S.simpanOk ? `<p class="small muted">Nilai tersimpan di riwayat perangkat ini.</p>` : `<div class="notice">Nilai gagal disimpan ke riwayat. Catat atau screenshot hasil ini.</div>`) : `<div class="notice">Riwayat tidak tersimpan karena penyimpanan perangkat tidak tersedia. Catat atau screenshot hasil ini.</div>`}
+    <h2>Nilai per materi</h2>
+    ${P.materi.map(m => { const r = H.per[m.id] || { benar: 0, total: 0 }; const pct = r.total ? Math.round(r.benar / r.total * 100) : 0;
+      return `<div class="mbar"><div class="h"><span>Bab ${m.bab} · ${esc(m.nama)}</span><b>${pct} <span class="small muted">(${r.benar}/${r.total})</span></b></div><div class="t"><i style="width:${pct}%"></i></div></div>`; }).join("")}
+    <div class="row" style="margin-top:22px"><button class="btn pri" id="bTinjau">Tinjau & pembahasan</button><button class="btn" id="bUlang">Ulangi (diacak)</button></div>
+    <button class="btn block" style="margin-top:10px" id="bHome">Ke beranda</button>`;
+  app.querySelector("#bTinjau").onclick = () => { filter = H.salah ? "salah" : H.kosong ? "kosong" : "semua"; viewTinjau(); };
+  app.querySelector("#bUlang").onclick = ulangi;
+  app.querySelector("#bHome").onclick = () => { form.nama = S.nama; viewHome(); };
+  window.scrollTo(0, 0);
+}
+function ulangi(){ form.nama = S.nama; mulai(paketById(S.paketId), true); window.scrollTo(0, 0); }
+
+/* ---------- tampilan: tinjau ---------- */
+function statusOf(si){ const P = paketById(S.paketId), j = S.jawab[si]; if (j == null) return "kosong"; return j === HURUF.indexOf(P.soal[si].kunci) ? "benar" : "salah"; }
+function viewTinjau(){
+  const P = paketById(S.paketId), H = S.hasil;
+  const items = S.urutan.map((si, p) => ({ si, p, st: statusOf(si) })).filter(x => filter === "semua" || x.st === filter);
+  const chip = (id, lbl, n) => `<button class="chip" data-f="${id}" aria-pressed="${filter === id}">${lbl} (${n})</button>`;
+  app.innerHTML = `
+    <h1 style="font-size:30px">Tinjau jawaban</h1>
+    <p class="small muted">${esc(P.catatanPaket || "")}</p>
+    <div class="chips">${chip("semua", "Semua", H.total)}${chip("salah", "Salah", H.salah)}${chip("kosong", "Kosong", H.kosong)}${chip("benar", "Benar", H.benar)}</div>
+    ${items.length ? items.map(x => kartuTinjau(P, x)).join("") : `<div class="card"><p style="margin:0">Tidak ada soal di kategori ini. ${filter === "salah" ? "Hebat, tidak ada jawaban salah!" : ""}</p></div>`}
+    <div class="row" style="margin-top:18px"><button class="btn" id="bKeHasil">‹ Kembali ke nilai</button><button class="btn pri" id="bUlang2">Ulangi (diacak)</button></div>`;
+  app.querySelectorAll(".chip").forEach(c => c.onclick = () => { filter = c.dataset.f; viewTinjau(); });
+  app.querySelector("#bKeHasil").onclick = () => viewHasil(false);
+  app.querySelector("#bUlang2").onclick = ulangi;
+  window.scrollTo(0, 0);
+}
+function kartuTinjau(P, x){
+  const q = P.soal[x.si], m = materiOf(P, q.materi), kunci = HURUF.indexOf(q.kunci), j = S.jawab[x.si];
+  const label = { benar: "Benar", salah: "Salah", kosong: "Kosong" }[x.st];
+  return `<article class="card rv">
+    <p class="meta" style="margin-top:0"><b style="color:var(--ink);font-size:16px">Soal ${x.p + 1}</b>${S.acak ? `<span class="small">(no. asli ${q.no})</span>` : ""}<span class="st ${x.st}">${label}</span><span class="tag">Bab ${m.bab} · ${esc(m.nama)}</span><span class="tag">Kisi-kisi ${q.kisi}</span><span class="tag">${esc(q.kesulitan)}</span></p>
+    <div class="teks">${q.teks}</div>
+    ${q.gambar ? `<figure class="g">${q.gambar}</figure>` : ""}
+    <div class="opsi">${S.opsiUrut[x.si].map((oi, k) => {
+      const isKey = oi === kunci, isMine = oi === j;
+      const cls = isKey ? "key" : (isMine ? "wrong" : "");
+      const lbl = isKey && isMine ? "Jawabanmu · Kunci" : isKey ? "Kunci jawaban" : isMine ? "Jawabanmu" : "";
+      return `<div class="op ${cls}"><span class="bub">${HURUF[k]}</span><span>${q.opsi[oi]}${lbl ? `<span class="lbl">${lbl}</span>` : ""}</span></div>`; }).join("")}</div>
+    ${j == null ? `<p class="small muted">Kamu tidak menjawab soal ini.</p>` : ""}
+    <div class="pb"><h4>Pembahasan</h4><ol>${q.pembahasan.map(s => `<li>${s}</li>`).join("")}</ol></div>
+    ${q.catatan ? `<div class="cat"><b>Catatan:</b> ${esc(q.catatan)}</div>` : ""}
+  </article>`;
+}
+
+/* ---------- keyboard ---------- */
+document.addEventListener("keydown", e => {
+  if (!S || S.done || !ov.hidden || document.body.className !== "kerja") return;
+  if (e.target.matches && e.target.matches("input,select,textarea")) return;
+  if (e.key === "ArrowRight") go(S.pos + 1);
+  else if (e.key === "ArrowLeft") go(S.pos - 1);
+  else { const k = HURUF.indexOf(e.key.toUpperCase()); if (k >= 0) { const si = S.urutan[S.pos], ord = S.opsiUrut[si]; if (ord[k] != null) { S.jawab[si] = ord[k]; saveSesi(); viewKerja(); } } }
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && tick) updTimer(); });
+
+/* ---------- mulai ---------- */
+document.getElementById("sumber").textContent = BANK.paket.length ? "Sumber soal: " + BANK.paket.map(p => p.sumber).filter(Boolean).join(" ") : "";
+if (!BANK.paket.length) app.innerHTML = `<div class="notice">Data soal tidak ditemukan.</div>`; else viewHome();
+}
+</script>
+</body>
+</html>
